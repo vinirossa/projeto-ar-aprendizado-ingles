@@ -1,630 +1,292 @@
 <!DOCTYPE html>
 <html>
-  <head>
-    <meta charset="UTF-8" />
-    <script src="https://aframe.io/releases/0.9.2/aframe.min.js"></script>
-  </head>
-  <!-- we import arjs version without NFT but with marker + location based support -->
-  <script src="https://raw.githack.com/AR-js-org/AR.js/master/aframe/build/aframe-ar.js"></script>
-  <script src="https://unpkg.com/aframe-event-set-component@^4.0.0/dist/aframe-event-set-component.min.js"></script>
-  <script>
-    registerAframeClickDragComponent(window.AFRAME);
-  </script>
 
-  <script>
-    // AÇÃO DE TOUCH NAS ALTERNATIVAS
-    AFRAME.registerComponent("for_a_marker", {
-      init: function () {
-        var btnOpcaoList = document.querySelectorAll(".btn-opcao");
-        btnOpcaoList.forEach((btnOpcao) => {
-          btnOpcao.addEventListener("click", function (evt) {
-            var idBox = btnOpcao.getAttribute("box_id");
-            var certo =
-              btnOpcao.getAttribute("natureza") == "certo" ? true : false;
-            var boxOpcao = document.querySelector("#" + idBox);
-            boxOpcao.setAttribute("color", certo ? "green" : "red");
-          });
+<head>
+  <meta charset="UTF-8" />
+  <style>
+    html,
+    body {
+      margin: 0;
+      height: 100%;
+      overflow: hidden;
+    }
+  </style>
+  <script src="https://aframe.io/releases/1.3.0/aframe.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@ar-js-org/ar.js@3.4.5/aframe/build/aframe-ar.js"></script>
+</head>
+
+<script>
+  // AÇÃO DE TOUCH NAS ALTERNATIVAS
+  AFRAME.registerComponent("for_a_marker", {
+    init: function () {
+      var btnOpcaoList = document.querySelectorAll(".btn-opcao");
+      btnOpcaoList.forEach((btnOpcao) => {
+        btnOpcao.addEventListener("click", function (evt) {
+          var idBox = btnOpcao.getAttribute("box_id");
+          var certo =
+            btnOpcao.getAttribute("natureza") == "certo" ? true : false;
+          var boxOpcao = document.querySelector("#" + idBox);
+          boxOpcao.setAttribute("color", certo ? "green" : "red");
         });
-      },
-    });
-  </script>
+      });
+    },
+  });
+</script>
 
-  <body style="margin: 0px; overflow: hidden">
-    <!-- CENA -->
-    <a-scene
-      embedded
-      renderer="logarithmicDepthBuffer: false;"
-      arjs="detectionMode: mono_and_matrix; matrixCodeType: 3x3; sourceType: webcam"
-      cursor="rayOrigin: mouse"
-    >
-      <!-- OBS: logarithmicDepthBuffer precisa ser falso para que os textos sejam exibidos em frente aos models -->
+<body>
+  <!-- CENA -->
+  <a-scene embedded renderer="logarithmicDepthBuffer: false;"
+    arjs="detectionMode: mono_and_matrix; matrixCodeType: 3x3; sourceType: webcam" cursor="rayOrigin: mouse">
+    <!-- OBS: logarithmicDepthBuffer precisa ser falso para que os textos sejam exibidos em frente aos models -->
 
-      <!-- RECURSOS (cdn do Glitch) -->
-      <a-assets>
-        <a-asset-item
-          id="res-burguer"
-          src="https://cdn.glitch.global/482bb855-3373-4ff9-b060-ca967b7022b9/burger.gltf?v=1669590378348"
-        ></a-asset-item>
-        <a-asset-item
-          id="res-oculos-sol"
-          src="https://cdn.glitch.global/482bb855-3373-4ff9-b060-ca967b7022b9/ocolusSol.gltf?v=1669595755330"
-        >
-        </a-asset-item>
-        <a-asset-item
-          id="res-privada"
-          src="https://cdn.glitch.global/482bb855-3373-4ff9-b060-ca967b7022b9/toilet.gltf?v=1669595790590"
-        >
-        </a-asset-item>
-        <a-asset-item
-          id="res-morango"
-          src="https://cdn.glitch.global/482bb855-3373-4ff9-b060-ca967b7022b9/strawberry.gltf?v=1670015413934"
-        >
-        </a-asset-item>
-        <a-asset-item
-          id="res-cadeira"
-          src="https://cdn.glitch.global/482bb855-3373-4ff9-b060-ca967b7022b9/chair.gltf?v=1669595780078"
-        >
-        </a-asset-item>
-      </a-assets>
 
-      <!-- CURSOR -->
-      <a-entity
-        cursor="rayOrigin: mouse"
-        raycaster="objects: .intersectable; useWorldCoordinates: true;"
-      >
+
+    <!-- CURSOR -->
+    <a-entity cursor="rayOrigin: mouse" raycaster="objects: .intersectable; useWorldCoordinates: true;">
+    </a-entity>
+
+    <!-- QRCODE 1 (Burguer) -->
+    <a-marker type="barcode" value="1" emitevents="true" for_a_marker>
+      <!-- TÍTULO -->
+      <a-box color="grey" scale="3.8 0.03 0.5" position="0.05 -0.3 -1">
+      </a-box>
+      <a-text value="Qual o nome desse objeto em ingles?" rotation="270 0 0" position="-1.7 0 -1"
+        color="#dbdb24"></a-text>
+
+      <!-- MODELO 3D -->
+      <a-entity gltf-model="url(assets/burger.gltf)" rotation="270 0 0" position="0 0 0.5" scale="0.5 0.5 0.5"
+        class="intersectable">
       </a-entity>
 
-      <!-- QRCODE 1 (Burguer) -->
-      <a-marker type="barcode" value="1" emitevents="true" for_a_marker>
-        <!-- TÍTULO -->
-        <a-box color="grey" scale="3.8 0.03 0.5" position="0.05 -0.3 -1">
-        </a-box>
-        <a-text
-          value="Qual o nome desse objeto em ingles?"
-          rotation="270 0 0"
-          position="-1.7 0 -1"
-          color="#dbdb24"
-        ></a-text>
+      <!-- OPÇÃO 1 -->
+      <a-box id="qr1-box-opcao1" color="white" depth="0.7" height="1.2" width="0.08" rotation="0 0 270"
+        position="-1.5 0 1.2">
+        <!-- heigh=largura depth=altura width=espessura -->
+        <a-entity text="value: snack; color: #dbdb24; align: center; text-shadow: -1px 0 black" scale="6 6 6"
+          rotation="0 270 90" position="-0.12 0 0"></a-entity>
+      </a-box>
+      <a-entity class="btn-opcao" geometry="primitive: plane; width: 1.2; height: 0.7; depth: 3"
+        material="color: yellow; opacity: 0.0; transparent: true" position="-1.5 0.15 1.2" rotation="270 0 0"
+        natureza="errado" box_id="qr1-box-opcao1">
+      </a-entity>
 
-        <!-- MODELO 3D -->
-        <a-entity
-          gltf-model="#res-burguer"
-          rotation="270 0 0"
-          position="0 0 0.5"
-          scale="0.5 0.5 0.5"
-          class="intersectable"
-        >
-        </a-entity>
+      <!-- OPÇÃO 2 -->
+      <a-box id="qr1-box-opcao2" color="white" depth="0.7" height="1.2" width="0.08" rotation="0 0 270"
+        position="0 0 1.2">
+        <!-- heigh=largura depth=altura width=espessura -->
+        <a-entity text="value: lunch; color: #dbdb24; align: center;" scale="6 6 6" rotation="0 270 90"
+          position="-0.12 0 0"></a-entity></a-box>
+      <a-entity class="btn-opcao" geometry="primitive: plane; width: 1.2; height: 0.7; depth: 3"
+        material="color: yellow; opacity: 0.0; transparent: true" position="0 0.15 1.2" rotation="270 0 0"
+        natureza="errado" box_id="qr1-box-opcao2">
+      </a-entity>
 
-        <!-- OPÇÃO 1 -->
-        <a-box
-          id="qr1-box-opcao1"
-          color="white"
-          depth="0.7"
-          height="1.2"
-          width="0.08"
-          rotation="0 0 270"
-          position="-1.5 0 1.2"
-        >
-          <!-- heigh=largura depth=altura width=espessura -->
-          <a-entity
-            text="value: snack; color: #dbdb24; align: center; text-shadow: -1px 0 black"
-            scale="6 6 6"
-            rotation="0 270 90"
-            position="-0.12 0 0"
-          ></a-entity>
-        </a-box>
-        <a-entity
-          class="btn-opcao"
-          geometry="primitive: plane; width: 1.2; height: 0.7; depth: 3"
-          material="color: yellow; opacity: 0.0; transparent: true"
-          position="-1.5 0.15 1.2"
-          rotation="270 0 0"
-          natureza="errado"
-          box_id="qr1-box-opcao1"
-        >
-        </a-entity>
+      <!-- OPÇÃO 3 -->
+      <a-box id="qr1-box-opcao3" color="white" depth="0.7" height="1.2" width="0.08" rotation="0 0 270"
+        position="1.5 0 1.2">
+        <!-- heigh=largura depth=altura width=espessura -->
+        <a-entity text="value: burguer; color: #dbdb24; align: center;" scale="6 6 6" rotation="0 270 90"
+          position="-0.12 0 0"></a-entity></a-box>
+      <a-entity class="btn-opcao" geometry="primitive: plane; width: 1.2; height: 0.7; depth: 3"
+        material="color: yellow; opacity: 0.0; transparent: true" position="1.5 0.15 1.2" rotation="270 0 0"
+        natureza="certo" box_id="qr1-box-opcao3">
+      </a-entity>
+    </a-marker>
 
-        <!-- OPÇÃO 2 -->
-        <a-box
-          id="qr1-box-opcao2"
-          color="white"
-          depth="0.7"
-          height="1.2"
-          width="0.08"
-          rotation="0 0 270"
-          position="0 0 1.2"
-        >
-          <!-- heigh=largura depth=altura width=espessura -->
-          <a-entity
-            text="value: lunch; color: #dbdb24; align: center;"
-            scale="6 6 6"
-            rotation="0 270 90"
-            position="-0.12 0 0"
-          ></a-entity
-        ></a-box>
-        <a-entity
-          class="btn-opcao"
-          geometry="primitive: plane; width: 1.2; height: 0.7; depth: 3"
-          material="color: yellow; opacity: 0.0; transparent: true"
-          position="0 0.15 1.2"
-          rotation="270 0 0"
-          natureza="errado"
-          box_id="qr1-box-opcao2"
-        >
-        </a-entity>
+    <!-- QRCODE 2 (Óculos de Sol) -->
+    <a-marker type="barcode" value="2" emitevents="true" for_a_marker>
+      <!-- TÍTULO -->
+      <a-box color="grey" scale="3.8 0.03 0.5" position="0.05 -0.3 -1">
+      </a-box>
+      <a-text value="Qual o nome desse objeto em ingles?" rotation="270 0 0" position="-1.7 0 -1"
+        color="#dbdb24"></a-text>
 
-        <!-- OPÇÃO 3 -->
-        <a-box
-          id="qr1-box-opcao3"
-          color="white"
-          depth="0.7"
-          height="1.2"
-          width="0.08"
-          rotation="0 0 270"
-          position="1.5 0 1.2"
-        >
-          <!-- heigh=largura depth=altura width=espessura -->
-          <a-entity
-            text="value: burguer; color: #dbdb24; align: center;"
-            scale="6 6 6"
-            rotation="0 270 90"
-            position="-0.12 0 0"
-          ></a-entity
-        ></a-box>
-        <a-entity
-          class="btn-opcao"
-          geometry="primitive: plane; width: 1.2; height: 0.7; depth: 3"
-          material="color: yellow; opacity: 0.0; transparent: true"
-          position="1.5 0.15 1.2"
-          rotation="270 0 0"
-          natureza="certo"
-          box_id="qr1-box-opcao3"
-        >
-        </a-entity>
-      </a-marker>
+      <!-- MODELO 3D -->
+      <a-entity gltf-model="url(assets/sunglasses.gltf)" rotation="-90 0 0" position="0 0 -0.5" scale="0.7 0.7 0.7"
+        class="intersectable">
+      </a-entity>
 
-      <!-- QRCODE 2 (Óculos de Sol) -->
-      <a-marker type="barcode" value="2" emitevents="true" for_a_marker>
-        <!-- TÍTULO -->
-        <a-box color="grey" scale="3.8 0.03 0.5" position="0.05 -0.3 -1">
-        </a-box>
-        <a-text
-          value="Qual o nome desse objeto em ingles?"
-          rotation="270 0 0"
-          position="-1.7 0 -1"
-          color="#dbdb24"
-        ></a-text>
+      <!-- OPÇÃO 1 -->
+      <a-box id="qr2-box-opcao1" color="white" depth="0.7" height="1.2" width="0.08" rotation="0 0 270"
+        position="-1.5 0 1.2">
+        <!-- heigh=largura depth=altura width=espessura -->
+        <a-entity text="value: sunglasses; color: #dbdb24; align: center; text-shadow: -1px 0 black" scale="6 6 6"
+          rotation="0 270 90" position="-0.12 0 0"></a-entity>
+      </a-box>
+      <a-entity class="btn-opcao" geometry="primitive: plane; width: 1.2; height: 0.7"
+        material="color: yellow; opacity: 0.0; transparent: true" position="-1.5 0.15 1.2" rotation="270 0 0"
+        natureza="certo" box_id="qr2-box-opcao1">
+      </a-entity>
 
-        <!-- MODELO 3D -->
-        <a-entity
-          gltf-model="#res-oculos-sol"
-          rotation="-90 0 0"
-          position="0 0 -0.5"
-          scale="0.7 0.7 0.7"
-          class="intersectable"
-        >
-        </a-entity>
+      <!-- OPÇÃO 2 -->
+      <a-box id="qr2-box-opcao2" color="white" depth="0.7" height="1.2" width="0.08" rotation="0 0 270"
+        position="0 0 1.2">
+        <!-- heigh=largura depth=altura width=espessura -->
+        <a-entity text="value: eyepatch; color: #dbdb24; align: center;" scale="6 6 6" rotation="0 270 90"
+          position="-0.12 0 0"></a-entity></a-box>
+      <a-entity class="btn-opcao" geometry="primitive: plane; width: 1.2; height: 0.7"
+        material="color: yellow; opacity: 0.0; transparent: true" position="0 0.15 1.2" rotation="270 0 0"
+        natureza="errado" box_id="qr2-box-opcao2">
+      </a-entity>
 
-        <!-- OPÇÃO 1 -->
-        <a-box
-          id="qr2-box-opcao1"
-          color="white"
-          depth="0.7"
-          height="1.2"
-          width="0.08"
-          rotation="0 0 270"
-          position="-1.5 0 1.2"
-        >
-          <!-- heigh=largura depth=altura width=espessura -->
-          <a-entity
-            text="value: sunglasses; color: #dbdb24; align: center; text-shadow: -1px 0 black"
-            scale="6 6 6"
-            rotation="0 270 90"
-            position="-0.12 0 0"
-          ></a-entity>
-        </a-box>
-        <a-entity
-          class="btn-opcao"
-          geometry="primitive: plane; width: 1.2; height: 0.7"
-          material="color: yellow; opacity: 0.0; transparent: true"
-          position="-1.5 0.15 1.2"
-          rotation="270 0 0"
-          natureza="certo"
-          box_id="qr2-box-opcao1"
-        >
-        </a-entity>
+      <!-- OPÇÃO 3 -->
+      <a-box id="qr2-box-opcao3" color="white" depth="0.7" height="1.2" width="0.08" rotation="0 0 270"
+        position="1.5 0 1.2">
+        <!-- heigh=largura depth=altura width=espessura -->
+        <a-entity text="value: window; color: #dbdb24; align: center;" scale="6 6 6" rotation="0 270 90"
+          position="-0.12 0 0"></a-entity></a-box>
+      <a-entity class="btn-opcao" geometry="primitive: plane; width: 1.2; height: 0.7; depth: 3"
+        material="color: yellow; opacity: 0.0; transparent: true" position="1.5 0.15 1.2" rotation="270 0 0"
+        natureza="errado" box_id="qr2-box-opcao3">
+      </a-entity>
+    </a-marker>
 
-        <!-- OPÇÃO 2 -->
-        <a-box
-          id="qr2-box-opcao2"
-          color="white"
-          depth="0.7"
-          height="1.2"
-          width="0.08"
-          rotation="0 0 270"
-          position="0 0 1.2"
-        >
-          <!-- heigh=largura depth=altura width=espessura -->
-          <a-entity
-            text="value: eyepatch; color: #dbdb24; align: center;"
-            scale="6 6 6"
-            rotation="0 270 90"
-            position="-0.12 0 0"
-          ></a-entity
-        ></a-box>
-        <a-entity
-          class="btn-opcao"
-          geometry="primitive: plane; width: 1.2; height: 0.7"
-          material="color: yellow; opacity: 0.0; transparent: true"
-          position="0 0.15 1.2"
-          rotation="270 0 0"
-          natureza="errado"
-          box_id="qr2-box-opcao2"
-        >
-        </a-entity>
+    <!-- QRCODE 3 (Privada) -->
+    <a-marker type="barcode" value="3" emitevents="true" for_a_marker>
+      <!-- TÍTULO -->
+      <a-box color="grey" scale="3.8 0.03 0.5" position="0.05 -0.3 -1">
+      </a-box>
+      <a-text value="Qual o nome desse objeto em ingles?" rotation="270 0 0" position="-1.7 0 -1"
+        color="#dbdb24"></a-text>
 
-        <!-- OPÇÃO 3 -->
-        <a-box
-          id="qr2-box-opcao3"
-          color="white"
-          depth="0.7"
-          height="1.2"
-          width="0.08"
-          rotation="0 0 270"
-          position="1.5 0 1.2"
-        >
-          <!-- heigh=largura depth=altura width=espessura -->
-          <a-entity
-            text="value: window; color: #dbdb24; align: center;"
-            scale="6 6 6"
-            rotation="0 270 90"
-            position="-0.12 0 0"
-          ></a-entity
-        ></a-box>
-        <a-entity
-          class="btn-opcao"
-          geometry="primitive: plane; width: 1.2; height: 0.7; depth: 3"
-          material="color: yellow; opacity: 0.0; transparent: true"
-          position="1.5 0.15 1.2"
-          rotation="270 0 0"
-          natureza="errado"
-          box_id="qr2-box-opcao3"
-        >
-        </a-entity>
-      </a-marker>
+      <!-- MODELO 3D -->
+      <a-entity gltf-model="url(assets/toilet.gltf)" rotation="270 0 0" position="0 -0.8 0.7" scale="1.8 1.8 1.8"
+        class="intersectable">
+      </a-entity>
 
-      <!-- QRCODE 3 (Privada) -->
-      <a-marker type="barcode" value="3" emitevents="true" for_a_marker>
-        <!-- TÍTULO -->
-        <a-box color="grey" scale="3.8 0.03 0.5" position="0.05 -0.3 -1">
-        </a-box>
-        <a-text
-          value="Qual o nome desse objeto em ingles?"
-          rotation="270 0 0"
-          position="-1.7 0 -1"
-          color="#dbdb24"
-        ></a-text>
+      <!-- OPÇÃO 1 -->
+      <a-box id="qr3-box-opcao1" color="white" depth="0.7" height="1.2" width="0.08" rotation="0 0 270"
+        position="-1.5 0 1.2">
+        <!-- heigh=largura depth=altura width=espessura -->
+        <a-entity text="value: private; color: #dbdb24; align: center; text-shadow: -1px 0 black" scale="6 6 6"
+          rotation="0 270 90" position="-0.12 0 0"></a-entity>
+      </a-box>
+      <a-entity class="btn-opcao" geometry="primitive: plane; width: 1.2; height: 0.7"
+        material="color: yellow; opacity: 0.0; transparent: true" position="-1.5 0.15 1.2" rotation="270 0 0"
+        natureza="errado" box_id="qr3-box-opcao1">
+      </a-entity>
 
-        <!-- MODELO 3D -->
-        <a-entity
-          gltf-model="#res-privada"
-          rotation="270 0 0"
-          position="0 -0.8 0.7"
-          scale="1.8 1.8 1.8"
-          class="intersectable"
-        >
-        </a-entity>
+      <!-- OPÇÃO 2 -->
+      <a-box id="qr3-box-opcao2" color="white" depth="0.7" height="1.2" width="0.08" rotation="0 0 270"
+        position="0 0 1.2">
+        <!-- heigh=largura depth=altura width=espessura -->
+        <a-entity text="value: bathroom; color: #dbdb24; align: center;" scale="6 6 6" rotation="0 270 90"
+          position="-0.12 0 0"></a-entity></a-box>
+      <a-entity class="btn-opcao" geometry="primitive: plane; width: 1.2; height: 0.7"
+        material="color: yellow; opacity: 0.0; transparent: true" position="0 0.15 1.2" rotation="270 0 0"
+        natureza="errado" box_id="qr3-box-opcao2">
+      </a-entity>
 
-        <!-- OPÇÃO 1 -->
-        <a-box
-          id="qr3-box-opcao1"
-          color="white"
-          depth="0.7"
-          height="1.2"
-          width="0.08"
-          rotation="0 0 270"
-          position="-1.5 0 1.2"
-        >
-          <!-- heigh=largura depth=altura width=espessura -->
-          <a-entity
-            text="value: private; color: #dbdb24; align: center; text-shadow: -1px 0 black"
-            scale="6 6 6"
-            rotation="0 270 90"
-            position="-0.12 0 0"
-          ></a-entity>
-        </a-box>
-        <a-entity
-          class="btn-opcao"
-          geometry="primitive: plane; width: 1.2; height: 0.7"
-          material="color: yellow; opacity: 0.0; transparent: true"
-          position="-1.5 0.15 1.2"
-          rotation="270 0 0"
-          natureza="errado"
-          box_id="qr3-box-opcao1"
-        >
-        </a-entity>
+      <!-- OPÇÃO 3 -->
+      <a-box id="qr3-box-opcao3" color="white" depth="0.7" height="1.2" width="0.08" rotation="0 0 270"
+        position="1.5 0 1.2">
+        <!-- heigh=largura depth=altura width=espessura -->
+        <a-entity text="value: toilet; color: #dbdb24; align: center;" scale="6 6 6" rotation="0 270 90"
+          position="-0.12 0 0"></a-entity></a-box>
+      <a-entity class="btn-opcao" geometry="primitive: plane; width: 1.2; height: 0.7; depth: 3"
+        material="color: yellow; opacity: 0.0; transparent: true" position="1.5 0.15 1.2" rotation="270 0 0"
+        natureza="certo" box_id="qr3-box-opcao3">
+      </a-entity>
+    </a-marker>
 
-        <!-- OPÇÃO 2 -->
-        <a-box
-          id="qr3-box-opcao2"
-          color="white"
-          depth="0.7"
-          height="1.2"
-          width="0.08"
-          rotation="0 0 270"
-          position="0 0 1.2"
-        >
-          <!-- heigh=largura depth=altura width=espessura -->
-          <a-entity
-            text="value: bathroom; color: #dbdb24; align: center;"
-            scale="6 6 6"
-            rotation="0 270 90"
-            position="-0.12 0 0"
-          ></a-entity
-        ></a-box>
-        <a-entity
-          class="btn-opcao"
-          geometry="primitive: plane; width: 1.2; height: 0.7"
-          material="color: yellow; opacity: 0.0; transparent: true"
-          position="0 0.15 1.2"
-          rotation="270 0 0"
-          natureza="errado"
-          box_id="qr3-box-opcao2"
-        >
-        </a-entity>
+    <!-- QRCODE 4 (Morango) -->
+    <a-marker type="barcode" value="4" emitevents="true" for_a_marker>
+      <!-- TÍTULO -->
+      <a-box color="grey" scale="3.8 0.03 0.5" position="0.05 -0.3 -1">
+      </a-box>
+      <a-text value="Qual o nome desse objeto em ingles?" rotation="270 0 0" position="-1.7 0 -1"
+        color="#dbdb24"></a-text>
 
-        <!-- OPÇÃO 3 -->
-        <a-box
-          id="qr3-box-opcao3"
-          color="white"
-          depth="0.7"
-          height="1.2"
-          width="0.08"
-          rotation="0 0 270"
-          position="1.5 0 1.2"
-        >
-          <!-- heigh=largura depth=altura width=espessura -->
-          <a-entity
-            text="value: toilet; color: #dbdb24; align: center;"
-            scale="6 6 6"
-            rotation="0 270 90"
-            position="-0.12 0 0"
-          ></a-entity
-        ></a-box>
-        <a-entity
-          class="btn-opcao"
-          geometry="primitive: plane; width: 1.2; height: 0.7; depth: 3"
-          material="color: yellow; opacity: 0.0; transparent: true"
-          position="1.5 0.15 1.2"
-          rotation="270 0 0"
-          natureza="certo"
-          box_id="qr3-box-opcao3"
-        >
-        </a-entity>
-      </a-marker>
+      <!-- MODELO 3D -->
+      <a-entity gltf-model="url(assets/lighter.gltf)" rotation="270 0 0" position="0 0 0.7" scale="0.2 0.2 0.2"
+        class="intersectable">
+      </a-entity>
 
-      <!-- QRCODE 4 (Morango) -->
-      <a-marker type="barcode" value="4" emitevents="true" for_a_marker>
-        <!-- TÍTULO -->
-        <a-box color="grey" scale="3.8 0.03 0.5" position="0.05 -0.3 -1">
-        </a-box>
-        <a-text
-          value="Qual o nome desse objeto em ingles?"
-          rotation="270 0 0"
-          position="-1.7 0 -1"
-          color="#dbdb24"
-        ></a-text>
+      <!-- OPÇÃO 1 -->
+      <a-box id="qr4-box-opcao1" color="white" depth="0.7" height="1.2" width="0.08" rotation="0 0 270"
+        position="-1.5 0 1.2">
+        <!-- heigh=largura depth=altura width=espessura -->
+        <a-entity text="value: redberry; color: #dbdb24; align: center; text-shadow: -1px 0 black" scale="6 6 6"
+          rotation="0 270 90" position="-0.12 0 0"></a-entity>
+      </a-box>
+      <a-entity class="btn-opcao" geometry="primitive: plane; width: 1.2; height: 0.7"
+        material="color: yellow; opacity: 0.0; transparent: true" position="-1.5 0.15 1.2" rotation="270 0 0"
+        natureza="errado" box_id="qr4-box-opcao1">
+      </a-entity>
 
-        <!-- MODELO 3D -->
-        <a-entity
-          gltf-model="#res-morango"
-          rotation="270 0 0"
-          position="0 0 0.7"
-          scale="0.2 0.2 0.2"
-          class="intersectable"
-        >
-        </a-entity>
+      <!-- OPÇÃO 2 -->
+      <a-box id="qr4-box-opcao2" color="white" depth="0.7" height="1.2" width="0.08" rotation="0 0 270"
+        position="0 0 1.2">
+        <!-- heigh=largura depth=altura width=espessura -->
+        <a-entity text="value: strawberry; color: #dbdb24; align: center;" scale="6 6 6" rotation="0 270 90"
+          position="-0.12 0 0"></a-entity></a-box>
+      <a-entity class="btn-opcao" geometry="primitive: plane; width: 1.2; height: 0.7"
+        material="color: yellow; opacity: 0.0; transparent: true" position="0 0.15 1.2" rotation="270 0 0"
+        natureza="certo" box_id="qr4-box-opcao2">
+      </a-entity>
 
-        <!-- OPÇÃO 1 -->
-        <a-box
-          id="qr4-box-opcao1"
-          color="white"
-          depth="0.7"
-          height="1.2"
-          width="0.08"
-          rotation="0 0 270"
-          position="-1.5 0 1.2"
-        >
-          <!-- heigh=largura depth=altura width=espessura -->
-          <a-entity
-            text="value: redberry; color: #dbdb24; align: center; text-shadow: -1px 0 black"
-            scale="6 6 6"
-            rotation="0 270 90"
-            position="-0.12 0 0"
-          ></a-entity>
-        </a-box>
-        <a-entity
-          class="btn-opcao"
-          geometry="primitive: plane; width: 1.2; height: 0.7"
-          material="color: yellow; opacity: 0.0; transparent: true"
-          position="-1.5 0.15 1.2"
-          rotation="270 0 0"
-          natureza="errado"
-          box_id="qr4-box-opcao1"
-        >
-        </a-entity>
+      <!-- OPÇÃO 3 -->
+      <a-box id="qr4-box-opcao3" color="white" depth="0.7" height="1.2" width="0.08" rotation="0 0 270"
+        position="1.5 0 1.2">
+        <!-- heigh=largura depth=altura width=espessura -->
+        <a-entity text="value: morang; color: #dbdb24; align: center;" scale="6 6 6" rotation="0 270 90"
+          position="-0.12 0 0"></a-entity></a-box>
+      <a-entity class="btn-opcao" geometry="primitive: plane; width: 1.2; height: 0.7; depth: 3"
+        material="color: yellow; opacity: 0.0; transparent: true" position="1.5 0.15 1.2" rotation="270 0 0"
+        natureza="errado" box_id="qr4-box-opcao3">
+      </a-entity>
+    </a-marker>
 
-        <!-- OPÇÃO 2 -->
-        <a-box
-          id="qr4-box-opcao2"
-          color="white"
-          depth="0.7"
-          height="1.2"
-          width="0.08"
-          rotation="0 0 270"
-          position="0 0 1.2"
-        >
-          <!-- heigh=largura depth=altura width=espessura -->
-          <a-entity
-            text="value: strawberry; color: #dbdb24; align: center;"
-            scale="6 6 6"
-            rotation="0 270 90"
-            position="-0.12 0 0"
-          ></a-entity
-        ></a-box>
-        <a-entity
-          class="btn-opcao"
-          geometry="primitive: plane; width: 1.2; height: 0.7"
-          material="color: yellow; opacity: 0.0; transparent: true"
-          position="0 0.15 1.2"
-          rotation="270 0 0"
-          natureza="certo"
-          box_id="qr4-box-opcao2"
-        >
-        </a-entity>
+    <!-- QRCODE 5 (Cadeira) -->
+    <a-marker type="barcode" value="5" emitevents="true" for_a_marker>
+      <!-- TÍTULO -->
+      <a-box color="grey" scale="3.8 0.03 0.5" position="0.05 -0.3 -1">
+      </a-box>
+      <a-text value="Qual o nome desse objeto em ingles?" rotation="270 0 0" position="-1.7 0 -1"
+        color="#dbdb24"></a-text>
 
-        <!-- OPÇÃO 3 -->
-        <a-box
-          id="qr4-box-opcao3"
-          color="white"
-          depth="0.7"
-          height="1.2"
-          width="0.08"
-          rotation="0 0 270"
-          position="1.5 0 1.2"
-        >
-          <!-- heigh=largura depth=altura width=espessura -->
-          <a-entity
-            text="value: morang; color: #dbdb24; align: center;"
-            scale="6 6 6"
-            rotation="0 270 90"
-            position="-0.12 0 0"
-          ></a-entity
-        ></a-box>
-        <a-entity
-          class="btn-opcao"
-          geometry="primitive: plane; width: 1.2; height: 0.7; depth: 3"
-          material="color: yellow; opacity: 0.0; transparent: true"
-          position="1.5 0.15 1.2"
-          rotation="270 0 0"
-          natureza="errado"
-          box_id="qr4-box-opcao3"
-        >
-        </a-entity>
-      </a-marker>
+      <!-- MODELO 3D -->
+      <a-entity gltf-model="url(assets/chair.gltf)" rotation="270 0 0" position="0 -0.8 2" scale="0.2 0.2 0.2"
+        class="intersectable">
+      </a-entity>
 
-      <!-- QRCODE 5 (Cadeira) -->
-      <a-marker type="barcode" value="5" emitevents="true" for_a_marker>
-        <!-- TÍTULO -->
-        <a-box color="grey" scale="3.8 0.03 0.5" position="0.05 -0.3 -1">
-        </a-box>
-        <a-text
-          value="Qual o nome desse objeto em ingles?"
-          rotation="270 0 0"
-          position="-1.7 0 -1"
-          color="#dbdb24"
-        ></a-text>
+      <!-- OPÇÃO 1 -->
+      <a-box id="qr5-box-opcao1" color="white" depth="0.7" height="1.2" width="0.08" rotation="0 0 270"
+        position="-1.5 0 1.2">
+        <!-- heigh=largura depth=altura width=espessura -->
+        <a-entity text="value: bank; color: #dbdb24; align: center; text-shadow: -1px 0 black" scale="6 6 6"
+          rotation="0 270 90" position="-0.12 0 0"></a-entity>
+      </a-box>
+      <a-entity class="btn-opcao" geometry="primitive: plane; width: 1.2; height: 0.7"
+        material="color: yellow; opacity: 0.0; transparent: true" position="-1.5 0.15 1.2" rotation="270 0 0"
+        natureza="errado" box_id="qr5-box-opcao1">
+      </a-entity>
 
-        <!-- MODELO 3D -->
-        <a-entity
-          gltf-model="#res-cadeira"
-          rotation="270 0 0"
-          position="0 -0.8 2"
-          scale="0.2 0.2 0.2"
-          class="intersectable"
-        >
-        </a-entity>
+      <!-- OPÇÃO 2 -->
+      <a-box id="qr5-box-opcao2" color="white" depth="0.7" height="1.2" width="0.08" rotation="0 0 270"
+        position="0 0 1.2">
+        <!-- heigh=largura depth=altura width=espessura -->
+        <a-entity text="value: sit; color: #dbdb24; align: center;" scale="6 6 6" rotation="0 270 90"
+          position="-0.12 0 0"></a-entity></a-box>
+      <a-entity class="btn-opcao" geometry="primitive: plane; width: 1.2; height: 0.7"
+        material="color: yellow; opacity: 0.0; transparent: true" position="0 0.15 1.2" rotation="270 0 0"
+        natureza="errado" box_id="qr5-box-opcao2">
+      </a-entity>
 
-        <!-- OPÇÃO 1 -->
-        <a-box
-          id="qr5-box-opcao1"
-          color="white"
-          depth="0.7"
-          height="1.2"
-          width="0.08"
-          rotation="0 0 270"
-          position="-1.5 0 1.2"
-        >
-          <!-- heigh=largura depth=altura width=espessura -->
-          <a-entity
-            text="value: bank; color: #dbdb24; align: center; text-shadow: -1px 0 black"
-            scale="6 6 6"
-            rotation="0 270 90"
-            position="-0.12 0 0"
-          ></a-entity>
-        </a-box>
-        <a-entity
-          class="btn-opcao"
-          geometry="primitive: plane; width: 1.2; height: 0.7"
-          material="color: yellow; opacity: 0.0; transparent: true"
-          position="-1.5 0.15 1.2"
-          rotation="270 0 0"
-          natureza="errado"
-          box_id="qr5-box-opcao1"
-        >
-        </a-entity>
+      <!-- OPÇÃO 3 -->
+      <a-box id="qr5-box-opcao3" color="white" depth="0.7" height="1.2" width="0.08" rotation="0 0 270"
+        position="1.5 0 1.2">
+        <!-- heigh=largura depth=altura width=espessura -->
+        <a-entity text="value: chair; color: #dbdb24; align: center;" scale="6 6 6" rotation="0 270 90"
+          position="-0.12 0 0"></a-entity></a-box>
+      <a-entity class="btn-opcao" geometry="primitive: plane; width: 1.2; height: 0.7; depth: 3"
+        material="color: yellow; opacity: 0.0; transparent: true" position="1.5 0.15 1.2" rotation="270 0 0"
+        natureza="certo" box_id="qr5-box-opcao3">
+      </a-entity>
+    </a-marker>
 
-        <!-- OPÇÃO 2 -->
-        <a-box
-          id="qr5-box-opcao2"
-          color="white"
-          depth="0.7"
-          height="1.2"
-          width="0.08"
-          rotation="0 0 270"
-          position="0 0 1.2"
-        >
-          <!-- heigh=largura depth=altura width=espessura -->
-          <a-entity
-            text="value: sit; color: #dbdb24; align: center;"
-            scale="6 6 6"
-            rotation="0 270 90"
-            position="-0.12 0 0"
-          ></a-entity
-        ></a-box>
-        <a-entity
-          class="btn-opcao"
-          geometry="primitive: plane; width: 1.2; height: 0.7"
-          material="color: yellow; opacity: 0.0; transparent: true"
-          position="0 0.15 1.2"
-          rotation="270 0 0"
-          natureza="errado"
-          box_id="qr5-box-opcao2"
-        >
-        </a-entity>
+    <a-entity camera> </a-entity>
+  </a-scene>
+</body>
 
-        <!-- OPÇÃO 3 -->
-        <a-box
-          id="qr5-box-opcao3"
-          color="white"
-          depth="0.7"
-          height="1.2"
-          width="0.08"
-          rotation="0 0 270"
-          position="1.5 0 1.2"
-        >
-          <!-- heigh=largura depth=altura width=espessura -->
-          <a-entity
-            text="value: chair; color: #dbdb24; align: center;"
-            scale="6 6 6"
-            rotation="0 270 90"
-            position="-0.12 0 0"
-          ></a-entity
-        ></a-box>
-        <a-entity
-          class="btn-opcao"
-          geometry="primitive: plane; width: 1.2; height: 0.7; depth: 3"
-          material="color: yellow; opacity: 0.0; transparent: true"
-          position="1.5 0.15 1.2"
-          rotation="270 0 0"
-          natureza="certo"
-          box_id="qr5-box-opcao3"
-        >
-        </a-entity>
-      </a-marker>
-
-      <a-entity camera> </a-entity>
-    </a-scene>
-  </body>
 </html>

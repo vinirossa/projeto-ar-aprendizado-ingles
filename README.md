@@ -4,9 +4,10 @@ Esse projeto tem como objetivo ensinar a língua inglesa de uma forma divertida 
 
 ## Integrantes
 
-- Felipe Brochini - RA 202210217
-- Lucas Righetto Correa - RA 202210328
-- Henrique Christofoletti Ribeiro - RA 202210271
+- Arthur Minoti de Sousa - RA 202210209
+- Hugo Castelazi Grossi - RA 202210419
+- João Pedro Cristofoletti Natale - RA 202210381
+- Lucas Eduardo Martin Santos - RA 202210536
 - Vinícius Pereira Barbosa - RA 202210254
 
 ## Executando na Navegador
