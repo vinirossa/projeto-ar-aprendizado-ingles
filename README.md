@@ -12,17 +12,13 @@ Esse projeto tem como objetivo ensinar a língua inglesa de uma forma divertida 
 
 ## Executando na Navegador
 
-Para executar esse projeto pelo navegor, acesse o site <hostear-no-glitch>, permita o acesso à camera e então centralize na tela os QR codes que estão na pasta "qrs".
+Para executar esse projeto pelo navegor, acesse o arquivo index.html, permita o acesso à camera e então centralize na tela os QR codes que estão na pasta "qrs".
 
 Para cada um deles, um objeto diferente aparecerá com três alternativas de resposta. Para selecionar a resposta, é necessário touch. Portanto, recomendamos fortemente que você acesse esse site pelo celular. Caso a resposta seja certa, ela ficará verde. Caso contrário, vermelha.
 
 ## Executando Localmente
 
 Para executar localmente, abra o arquivo index.html no seu navegador e siga as mesmas instruções do tópico anterior.
-
-## Link do Repositório no Glitch
-
-<hostear-no-glitch>
 
 ## Link do Repositório no GitHub
 
