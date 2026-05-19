@@ -12,7 +12,7 @@ Esse projeto tem como objetivo ensinar a língua inglesa de uma forma divertida 
 
 ## Executando na Navegador
 
-Para executar esse projeto pelo navegor, acesse o site https://ingles-for-you.glitch.me, permita o acesso à camera e então centralize na tela os QR codes que estão na pasta "qrs".
+Para executar esse projeto pelo navegor, acesse o site <hostear-no-glitch>, permita o acesso à camera e então centralize na tela os QR codes que estão na pasta "qrs".
 
 Para cada um deles, um objeto diferente aparecerá com três alternativas de resposta. Para selecionar a resposta, é necessário touch. Portanto, recomendamos fortemente que você acesse esse site pelo celular. Caso a resposta seja certa, ela ficará verde. Caso contrário, vermelha.
 
@@ -22,8 +22,8 @@ Para executar localmente, abra o arquivo index.html no seu navegador e siga as m
 
 ## Link do Repositório no Glitch
 
-https://glitch.com/edit/#!/ingles-for-you
+<hostear-no-glitch>
 
 ## Link do Repositório no GitHub
 
-https://github.com/Righss/projeto-pic-ingles
+https://github.com/vinirossa/projeto-ar-aprendizado-ingles
